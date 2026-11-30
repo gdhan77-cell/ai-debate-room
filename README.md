@@ -29,4 +29,26 @@ TXT는 UTF-8을 먼저 읽고 실패하면 euc-kr로 다시 읽으며, DOCX는 �
 - 키 묶음은 브라우저 `localStorage`의 **`han_free_ai_pool_v1`** 한 곳에 저장되어, 같은 주소(gdhan77-cell.github.io)의 다른 앱과 `free-ai-hub`가 함께 씁니다.
 - 옵션 **“무료 AI가 모두 한도 초과일 때만 내 클로드 키로 자동 보완”**(기본 켜짐)을 끄면 100% 무료 AI만 순환합니다.
 - 어느 AI가 답했는지 메시지·보고서·상태 표시에 작게 나옵니다.
-- 클로드 기본 모델을 **`claude-sonnet-5-5`** 로 올렸습니다. `claude-sonnet-4-5`는 2026-11-30 지원 종료이며, 모델을 찾지 못하면 `claude-sonnet-4-6` → `claude-sonnet-4-5` 순으로 자동 재시도합니다. (Sonnet 5.5는 `temperature`를 받지 않으므로 호출에서 뺐습니다.)
+- 클로드 기본 모델을 **`claude-sonnet-5-5`** 로 올렸습니다. `claude-sonnet-4-5`는 **2026-12-01부로 기본값·후보 목록에서 삭제**했습니다(하루 뒤 자동 재시도 목록에서도 제거). 기본 → `claude-sonnet-4-6` 순으로만 재시도합니다.
+
+## 2026-12-01 업그레이드 — 방 · 참여자 · @지목 · 연지 작업함
+
+- **다중 방(멀티 룸)**: 헤더 아래 방 바에서 `메인 토론방`·`한솔명리` 처럼 방을 나눕니다. `＋ 새 방`으로 추가, 활성 방의 `✎` 이름 바꾸기 · `✕` 지우기. **방마다 대화 기록이 따로 저장**됩니다(`aidj.rooms.v1` 목록 + `aidj.room.<id>.v1` 기록, 기존 `aidj.thread.v1`은 메인 방으로 자동 이전).
+- **참여자 관리 · 잠깐 빼기**: 팀원 칩의 `빼기`/`부르기`, 상단 `👥` 패널에서 연지(피클)·클로드·연과장·챗GPT·퍼플렉시티·제미나이를 한눈에 켜고 끕니다(`aidj.settings.v1`의 `muted`). 클로드 대장을 빼면 다음 참여자가 대장 역할(검토·최종 정리)을 맡습니다.
+- **@지목 호출**: 입력창 위 `@연지 @클로드 @연과장 @챗GPT @제미나이 @퍼플렉시티 @전체` 칩. 지목한 AI만 답하고(1회), `@연지`는 그 지시를 **작업함(구글 시트)**으로 올립니다.
+- **🥒 연지 사단 작업함**: AI 말풍선의 `🥒 연지에게`, 최종 초안 카드의 `🥒 연지 작업함에 보내기`로 시트에 `pending` 등록. 상단 `🥒` 패널에서 상태·답변·상세 결과를 조회(전체/대기/진행/완료 필터).
+- **짙은 밤색 다크 테마**: 🌙 토글 시 밤색 바탕·흰 글자.
+- 설정 **5. 🥒 연지 작업함**에서 브리지 주소·시트 주소·토큰을 바꿀 수 있습니다(기본값 내장, 별도 설정 없이 바로 작동).
+
+### 연동 정보(2026-12-01)
+
+| 항목 | 값 |
+|---|---|
+| 작업함 시트 | `연지 AI 사단 작업함` · https://docs.google.com/spreadsheets/d/1Q2XvANmoPaQUM1F7-NDQ_g-U5f9C3gmEc-v7MlYWkGI/edit |
+| 시트 탭·범위 | `Tasks` · `A1:I` (Id, Task, Status, Category, Assignee, Reply, Result, CreatedAt, UpdatedAt) |
+| 브리지(Apps Script 웹앱) | https://script.google.com/macros/s/AKfycbw3GZZnJbExmLHdsbxZ59zNW-GhmryFFx-Nn3SCdlq-o5eJCMUG5qAF5PNCY5ZnA3E/exec |
+| 브리지 동작 | `GET ?action=ping\|list`, `POST {action:'add'\|'update'\|'delete'\|'list'\|'ping'}` (Content-Type: text/plain) |
+| 공유 토큰 | `yeonji-squad-2026` (앱·시트 내부용, 외부 공개 자료 아님) |
+| Apps Script 프로젝트 | `연지 AI 사단 작업함 브리지` (scriptId `10Cmj4Mk1K9RMFwYpGrEcMu8TlaECXgPwRUqv25e5SEyBggckUuKjikcH`) · 실행: 나 · 액세스: 모든 사용자 |
+
+브리지 소스는 이 저장소가 아니라 작업공간 `work/clasp/squad/`에 있습니다(`Code.gs`, `appsscript.json`, 배포 스크립트 `deploy.py`).
