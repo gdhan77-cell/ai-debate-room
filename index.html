@@ -445,8 +445,8 @@ html[data-theme="dark"] [data-mc="gem"]{--mc:#9299E8;--mc-soft:#21233A;--mc-line
 
 /* ── 참여자 잠깐 빼기 ── */
 .member.cut{opacity:.5;filter:grayscale(.6)}
+.m-name,.m-role{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 .m-cut{margin-left:auto;border:1px solid var(--line);background:var(--panel);color:var(--ink3);font-size:.62rem;font-weight:800;border-radius:999px;padding:.05rem .4rem;flex:none}
-.m-cut:hover{border-color:var(--accent);color:var(--accent)}
 .member.cut .m-cut{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
 
 /* ── @태그 칩 ── */
@@ -791,6 +791,14 @@ html[data-theme="dark"] .bk-st.failed{background:#3A1D16;color:#F3BCAA;border-co
         <p>대화창 아래 <b>[📎 파일 첨부 (TXT·DOCX)]</b>를 눌러 원고나 자료를 올리면, 다섯 명이 그 내용까지 읽고 토론합니다. 파일만 올리고 질문을 비워 둔 채 보내기를 눌러도 <b>“첨부한 파일 내용을 검토해 주세요”</b>로 토론이 시작됩니다. 한 번에 5개까지, 전달되는 본문은 모두 합쳐 35,000자까지입니다.</p>
         <h2>보관함</h2>
         <p>최종 초안이 나오면 <b>[📄 매뉴얼로 저장]</b>을 누르세요. 질문·결론·근거·주의사항·토론 기록이 한 장의 문서로 묶여 왼쪽 보관함에 쌓이고, .md 파일로도 내려받아집니다.</p>
+        <h2>방 나누기 · 잠깐 빼기 · @지목</h2>
+        <ul>
+          <li><b>방</b> — 위쪽 방 바에서「메인 토론방」·「한솔명리」처럼 주제별로 방을 나누고, <b>＋ 새 방</b>으로 더 만들 수 있습니다. 방마다 대화가 따로 쌓입니다. (활성 방의 ✎ 이름 바꾸기 · ✕ 지우기)</li>
+          <li><b>잠깐 빼기</b> — 팀원 칩의 <b>[빼기]</b>를 누르면 그 사람은 다음 토론에서 빠집니다. 다시 부를 때는 <b>[부르기]</b>. 상단 👥 버튼에서도 한눈에 켜고 끌 수 있습니다.</li>
+          <li><b>@지목</b> — 입력창 위 @연지 · @클로드 · @연과장 · @챗GPT · @제미나이 · @퍼플렉시티 · @전체. 지목한 AI만 답하고, <b>@연지</b>를 고르면 그 지시가 연지 사단 작업함(구글 시트)으로 올라갑니다.</li>
+        </ul>
+        <h2>🥒 연지 사단 작업함</h2>
+        <p>AI 말풍선의 <b>🥒 연지에게</b>나 최종 초안의 <b>🥒 연지 작업함에 보내기</b>를 누르면 구글 시트 「연지 AI 사단 작업함」에 <b>대기(pending)</b>로 올라갑니다. 상단 <b>🥒</b> 버튼으로 작업함을 열면 연지가 채운 답변·결과를 이 화면에서 그대로 볼 수 있습니다.</p>
         <p style="color:var(--ink3)">AI 초안은 틀릴 수 있습니다. 돈·계약·건강처럼 중요한 결정은 원문과 공식 자료를 꼭 확인하세요.</p>
       </div>
     </div>
@@ -3736,6 +3744,7 @@ window.AIDJ_DEMO = [
     resetMembers(); setRound(0); setStatus('대기 중', '');
     chat.innerHTML = ''; addDayLine(); greeting();
     renderRooms(); refreshModeNote();
+    $('roomSub').textContent = roomName(id) + ' · ' + activeAll().length + '명 참여 중';
     toast('「' + name + '」 방을 열었습니다. 방마다 대화가 따로 쌓입니다.');
   }
 
@@ -3765,6 +3774,7 @@ window.AIDJ_DEMO = [
     chat.innerHTML = ''; addDayLine();
     if (state.thread.length) renderThread(); else greeting();
     renderRooms(); refreshModeNote();
+    $('roomSub').textContent = roomName(state.rooms.active) + ' · ' + activeAll().length + '명 참여 중';
     toast('방을 지웠습니다.');
   }
 
