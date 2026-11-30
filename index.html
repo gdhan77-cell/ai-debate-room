@@ -3803,6 +3803,8 @@ window.AIDJ_DEMO = [
     if (!state.settings.muted[k]) delete state.settings.muted[k];
     saveJSON(LS.settings, state.settings);
     renderRoster(); renderPeople(); renderMentions();
+    const rs = $('roomSub');
+    if (rs) rs.textContent = roomName(state.rooms.active) + ' · ' + activeAll().length + '명 참여 중';
     const who = (PEOPLE.find((p) => p.k === k) || {}).name || k;
     toast(state.settings.muted[k] ? who + ' — 잠깐 뺐습니다.' : who + ' — 다시 불렀습니다.');
     refreshModeNote();
